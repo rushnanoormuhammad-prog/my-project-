@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>COZA STORE — Modern Everyday Fashion</title>
+<meta name="description" content="COZA Store — premium, modern fashion and lifestyle goods. Shop dynamically powered products, wishlist, and a fast checkout experience." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<!-- Styles -->
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- =========================================================
+     TOP BAR
+========================================================= -->
+<div class="top-bar">
+  <span>Free shipping on standard orders over $100</span>
+  <div class="top-bar-right">
+    <a href="#">Help &amp; FAQs</a>
+    <a href="#">My Account</a>
+    <a href="#">EN</a>
+    <a href="#">USD</a>
+  </div>
+</div>
+
+<!-- =========================================================
+     HEADER / NAVIGATION
+========================================================= -->
+<header id="siteHeader">
+  <div class="logo" onclick="showPage('home')">COZA <span>STORE</span></div>
+
+  <nav class="main-nav">
+    <a href="#" class="active" id="nav-home" onclick="showPage('home'); return false;">Home</a>
+    <a href="#" id="nav-shop" onclick="showPage('shop'); initShopPage(); return false;">Shop <span class="hot-badge">HOT</span></a>
+    <a href="#" id="nav-about" onclick="showPage('about'); return false;">About</a>
+    <a href="#" id="nav-contact" onclick="showPage('contact'); return false;">Contact</a>
+  </nav>
+
+  <div class="nav-search">
+    <input type="text" id="navSearchInput" placeholder="Search products…" onkeydown="handleNavSearchKey(event, this)" />
+    <button title="Search" onclick="submitNavSearch(document.getElementById('navSearchInput'))"><i class="fas fa-search"></i></button>
+  </div>
+
+  <div class="nav-icons">
+    <button class="icon-btn" title="Wishlist" onclick="openDrawer('wishlist')">
+      <i class="far fa-heart"></i>
+      <span class="icon-badge badge-heart wishlist-count">0</span>
+    </button>
+    <button class="icon-btn" title="Cart" onclick="openDrawer('cart')">
+      <i class="fas fa-bag-shopping"></i>
+      <span class="icon-badge cart-count">0</span>
+    </button>
+    <span class="hamburger" onclick="openMobileNav()"><i class="fas fa-bars"></i></span>
+  </div>
+</header>
+
+<!-- Mobile search bar -->
+<div class="mobile-search">
+  <div class="nav-search">
+    <input type="text" id="navSearchInputMobile" placeholder="Search products…" onkeydown="handleNavSearchKey(event, this)" />
+    <button title="Search" onclick="submitNavSearch(document.getElementById('navSearchInputMobile'))"><i class="fas fa-search"></i></button>
+  </div>
+</div>
+
+<!-- Mobile nav drawer -->
+<div class="overlay" id="overlay" onclick="closeMobileNav()"></div>
+<div class="mobile-nav" id="mobileNav">
+  <span class="close-btn" onclick="closeMobileNav()"><i class="fas fa-times"></i></span>
+  <div class="logo">COZA <span>STORE</span></div>
+  <a href="#" onclick="showPage('home'); return false;">Home</a>
+  <a href="#" onclick="showPage('shop'); initShopPage(); return false;">Shop 🔥</a>
+  <a href="#" onclick="showPage('about'); return false;">About</a>
+  <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+</div>
+
+<!-- =========================================================
+     HOME PAGE
+========================================================= -->
+<div id="page-home" class="page active">
+
+  <!-- HERO SLIDER -->
+  <section class="hero" style="padding:0;">
+    <div class="slide slide-1 active">
+      <img class="slide-img" src="images/slide-01.jpg" alt="Women Collection" />
+      <div class="slide-content">
+        <p class="slide-eyebrow">Women Collection 2030</p>
+        <h2 class="slide-title">New<br>Season</h2>
+        <p class="slide-desc">Fresh silhouettes and everyday essentials, curated for the way you actually live.</p>
+        <a href="#" class="btn btn-dark" onclick="showPage('shop'); initShopPage(); return false;">Shop Now</a>
+      </div>
+    </div>
+    <div class="slide slide-2">
+      <img class="slide-img" src="images/slide-02.jpg" alt="Men Collection" />
+      <div class="slide-content">
+        <p class="slide-eyebrow">Men Collection 2030</p>
+        <h2 class="slide-title">Bold<br>Style</h2>
+        <p class="slide-desc">Sharp tailoring meets modern comfort — pieces built to move with you.</p>
+        <a href="#" class="btn btn-dark" onclick="showPage('shop'); initShopPage(); return false;">Shop Now</a>
+      </div>
+    </div>
+    <div class="slide slide-3">
+      <img class="slide-img" src="images/slide-03.jpg" alt="Accessories" />
+      <div class="slide-content">
+        <p class="slide-eyebrow">Accessories — New Trend</p>
+        <h2 class="slide-title">Must<br>Have</h2>
+        <p class="slide-desc">The finishing touches that make an outfit yours.</p>
+        <a href="#" class="btn btn-dark" onclick="showPage('shop'); initShopPage(); return false;">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="slider-controls">
+      <div class="dot active" onclick="Slider.goTo(0)"></div>
+      <div class="dot" onclick="Slider.goTo(1)"></div>
+      <div class="dot" onclick="Slider.goTo(2)"></div>
+    </div>
+    <div class="slider-arrows">
+      <div class="arrow-btn" onclick="Slider.prev()"><i class="fas fa-chevron-up"></i></div>
+      <div class="arrow-btn" onclick="Slider.next()"><i class="fas fa-chevron-down"></i></div>
+    </div>
+  </section>
+
+  <!-- SHOP BY CATEGORY (dynamic, from Fake Store API) -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Curated Collections</span>
+          <h2 class="section-title">Shop by Category</h2>
+        </div>
+      </div>
+      <div class="cat-grid" id="homeCatGrid">
+        <div class="skeleton-card"><div class="skeleton-block img" style="aspect-ratio:2.4/1;"></div></div>
+        <div class="skeleton-card"><div class="skeleton-block img" style="aspect-ratio:2.4/1;"></div></div>
+        <div class="skeleton-card"><div class="skeleton-block img" style="aspect-ratio:2.4/1;"></div></div>
+        <div class="skeleton-card"><div class="skeleton-block img" style="aspect-ratio:2.4/1;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS (dynamic) -->
+  <section class="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Fresh In</span>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-sub">A hand-picked edit pulled live from our catalogue.</p>
+        </div>
+        <a href="#" class="link-arrow" onclick="showPage('shop'); initShopPage(); return false;">View All Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="product-grid" id="homeProductGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER STRIP -->
+  <section class="promo-strip">
+    <div class="container">
+      <div class="promo-grid">
+        <div class="promo-card" onclick="goToShopWithCategory('women\'s clothing')">
+          <img src="images/banner-01.jpg" alt="Women's fashion" />
+          <div class="promo-text">
+            <span class="eyebrow">Women</span>
+            <h3>Spring Edit</h3>
+            <span>Shop Now</span>
+          </div>
+        </div>
+        <div class="promo-card" onclick="goToShopWithCategory('men\'s clothing')">
+          <img src="images/banner-02.jpg" alt="Men's fashion" />
+          <div class="promo-text">
+            <span class="eyebrow">Men</span>
+            <h3>New Arrivals</h3>
+            <span>Shop Now</span>
+          </div>
+        </div>
+        <div class="promo-card" onclick="goToShopWithCategory('jewelery')">
+          <img src="images/banner-03.jpg" alt="Accessories" />
+          <div class="promo-text">
+            <span class="eyebrow">Accessories</span>
+            <h3>Finishing Touches</h3>
+            <span>Shop Now</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE STRIP -->
+  <section class="value-strip" style="padding:44px 40px;">
+    <div class="value-grid">
+      <div class="value-item"><i class="fas fa-truck-fast"></i><div><h5>Free Shipping</h5><p>On orders over $100</p></div></div>
+      <div class="value-item"><i class="fas fa-rotate-left"></i><div><h5>Easy Returns</h5><p>30-day return window</p></div></div>
+      <div class="value-item"><i class="fas fa-lock"></i><div><h5>Secure Checkout</h5><p>Encrypted & protected</p></div></div>
+      <div class="value-item"><i class="fas fa-headset"></i><div><h5>24/7 Support</h5><p>We're here to help</p></div></div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- =========================================================
+     SHOP PAGE
+========================================================= -->
+<div id="page-shop" class="page">
+
+  <div class="shop-header">
+    <div class="container">
+      <div>
+        <p class="crumb"><b onclick="showPage('home')" style="cursor:pointer">Home</b> / Shop</p>
+        <h1>Shop All Products</h1>
+        <p>Live products, straight from the catalogue.</p>
+      </div>
+      <button class="btn btn-outline mobile-filter-btn" onclick="toggleMobileFilters()"><i class="fas fa-sliders"></i> Filters</button>
+    </div>
+  </div>
+
+  <div class="shop-body">
+
+    <!-- Sidebar filters -->
+    <aside class="shop-sidebar" id="shopSidebar">
+      <div class="sidebar-section">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <h4 style="margin-bottom:0;">Category</h4>
+          <button class="clear-filters-btn" onclick="resetShopFilters()">Clear All</button>
+        </div>
+        <div class="cat-radio-list" id="categoryRadioList"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Price Range</h4>
+        <div class="price-inputs">
+          <input type="number" id="priceMinInput" placeholder="Min" min="0" />
+          <span>–</span>
+          <input type="number" id="priceMaxInput" placeholder="Max" min="0" />
+        </div>
+        <input type="range" class="price-range" id="priceRange" min="0" max="1000" value="1000" />
+        <p class="price-hint" id="priceHint">Up to $1000</p>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Minimum Rating</h4>
+        <div class="rating-filter-list">
+          <div class="rating-filter" data-rating="4"><span class="stars">★★★★</span><span>&amp; up</span></div>
+          <div class="rating-filter" data-rating="3"><span class="stars">★★★</span><span>&amp; up</span></div>
+          <div class="rating-filter" data-rating="2"><span class="stars">★★</span><span>&amp; up</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Product listing -->
+    <div class="shop-products">
+      <div class="shop-toolbar">
+        <div class="results-count" id="resultsCount"><b>0</b> products found</div>
+        <div class="toolbar-right">
+          <div class="nav-search" style="max-width:240px;">
+            <input type="text" id="shopSearchInput" placeholder="Search this collection…" />
+            <button title="Search" tabindex="-1"><i class="fas fa-search"></i></button>
+          </div>
+          <select class="sort-select" id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="shopProductGrid">
+        <div class="spinner-wrap"><div class="spinner"></div><span>Loading products…</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-shop -->
+
+<!-- =========================================================
+     PRODUCT DETAIL PAGE
+========================================================= -->
+<div id="page-product-detail" class="page">
+  <div class="pd-wrap" id="pdWrap">
+
+    <div class="pd-breadcrumb">
+      <span onclick="showPage('home')">Home</span> &nbsp;/&nbsp;
+      <span onclick="showPage('shop'); initShopPage();">Shop</span> &nbsp;/&nbsp;
+      <span id="pdCrumbName">Product</span>
+    </div>
+
+    <div class="pd-layout">
+      <div>
+        <div class="pd-gallery-main"><img id="pdMainImg" src="" alt="" /></div>
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
+
+      <div class="pd-info">
+        <span class="badge-pill" id="pdCategoryBadge">Category</span>
+        <h1 id="pdName">Product Name</h1>
+        <div class="pd-rating-row">
+          <span class="stars" id="pdStars"></span>
+          <span id="pdRatingText"></span>
+        </div>
+        <p class="pd-price" id="pdPrice">$0.00</p>
+        <p class="pd-desc" id="pdDesc">Loading description…</p>
+
+        <div class="pd-qty-row">
+          <div class="pd-qty-box">
+            <button onclick="pdChangeQty(-1)" aria-label="Decrease quantity">−</button>
+            <span id="pdQty">1</span>
+            <button onclick="pdChangeQty(1)" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div class="pd-actions-row">
+          <button class="btn btn-dark" onclick="pdAddToCart()"><i class="fas fa-bag-shopping"></i> Add to Cart</button>
+          <button class="pd-wish-btn" id="pdWishBtn" onclick="pdToggleWishlist()" title="Add to wishlist"><i class="far fa-heart"></i></button>
+        </div>
+
+        <div class="pd-trust">
+          <span class="pd-trust-item"><i class="fas fa-truck-fast"></i> Free shipping over $100</span>
+          <span class="pd-trust-item"><i class="fas fa-rotate-left"></i> 30-day returns</span>
+          <span class="pd-trust-item"><i class="fas fa-lock"></i> Secure checkout</span>
+        </div>
+
+        <div class="pd-meta">
+          <p><b>SKU:</b> <span id="pdSku"></span></p>
+          <p><b>Category:</b> <span id="pdCategory"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pd-related">
+      <h3>You May Also Like</h3>
+      <div class="product-grid" id="pdRelatedGrid"></div>
+    </div>
+
+  </div>
+</div><!-- /page-product-detail -->
+
+<!-- =========================================================
+     ABOUT PAGE
+========================================================= -->
+<div id="page-about" class="page">
+
+  <div class="page-hero">
+    <img src="images/bg-01.jpg" alt="" />
+    <div class="ph-content">
+      <h1>About COZA</h1>
+      <p>Our Story &amp; Mission</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="story-grid">
+      <div class="story-text">
+        <span class="eyebrow">Since 2015</span>
+        <h2>Our Story</h2>
+        <p>We started COZA Store in 2015 with a single idea: fashion should be accessible to everyone without compromising on quality or style. What began as a small boutique in New York has grown into a global brand trusted by thousands of customers worldwide.</p>
+        <p>Our team of designers travels the world seeking inspiration — from the streets of Milan to the markets of Tokyo — bringing together a collection that reflects modern, everyday elegance.</p>
+        <p>Any questions? Find us at 8th floor, 379 Hudson St, New York, NY 10018 or call us on (+1) 800 123 6879.</p>
+      </div>
+      <div class="story-img-wrap">
+        <img src="images/about-01.jpg" alt="Our Story" />
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item"><h3>50K+</h3><p>Happy Customers</p></div>
+      <div class="stat-item"><h3>1.2K+</h3><p>Products Curated</p></div>
+      <div class="stat-item"><h3>12</h3><p>Countries Shipped</p></div>
+      <div class="stat-item"><h3>9</h3><p>Years of Craft</p></div>
+    </div>
+  </section>
+
+  <section class="mission">
+    <div class="mission-grid">
+      <div class="mission-img-wrap">
+        <img src="images/about-02.webp" alt="Our Mission" />
+      </div>
+      <div class="mission-text">
+        <span class="eyebrow">What Drives Us</span>
+        <h2>Our Mission</h2>
+        <p>Our mission is to create timeless pieces that blend quality craftsmanship with contemporary design. We source sustainable materials and work with ethical factories to ensure every garment is made with care — for you, and for the planet.</p>
+        <p>We're committed to inclusivity, offering a wide range of sizes and styles so that every person can find something that makes them feel confident.</p>
+        <div class="mission-quote">
+          "Creativity is just connecting things. When you ask creative people how they did something, they feel a little guilty because they didn't really do it, they just saw something."
+          <cite>— Steve Jobs</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-about -->
+
+<!-- =========================================================
+     CONTACT PAGE
+========================================================= -->
+<div id="page-contact" class="page">
+
+  <div class="page-hero">
+    <img src="images/bg-01.jpg" alt="" />
+    <div class="ph-content">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="contact-section">
+      <div class="contact-grid">
+
+        <form class="contact-form" onsubmit="submitContactForm(event)" novalidate>
+          <h2>Send Us A Message</h2>
+          <p>Fill out the form and our team will respond within one business day.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName">Full Name</label>
+              <input type="text" id="contactName" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="jane@example.com" required />
+              <p class="form-error">Please enter a valid email address.</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" placeholder="How can we help?" required></textarea>
+            <p class="form-error">Please enter at least 10 characters.</p>
+          </div>
+          <button type="submit" class="btn btn-dark btn-full">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Address</h4>
+              <p>COZA Store Center, 8th floor, 379 Hudson St,<br>New York, NY 10018 US</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Let's Talk</h4>
+              <a href="tel:+18001236879">+1 800 123 6879</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Sale Support</h4>
+              <a href="mailto:contact@example.com">contact@example.com</a>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="map-placeholder">
+        <i class="fas fa-map-location-dot"></i>
+        <p>379 Hudson St, New York, NY 10018</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-contact -->
+
+<!-- =========================================================
+     CART DRAWER
+========================================================= -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h3><i class="fas fa-bag-shopping"></i> Your Cart</h3>
+    <button class="drawer-close" onclick="closeDrawer('cart')"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="drawer-body" id="cartDrawerBody"></div>
+  <div class="drawer-footer" id="cartDrawerFooter">
+    <div class="drawer-subtotal-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <button class="btn btn-dark btn-full" onclick="checkoutCart()">Checkout</button>
+    <p class="drawer-note">Shipping & taxes calculated at checkout.</p>
+  </div>
+</div>
+
+<!-- =========================================================
+     WISHLIST DRAWER
+========================================================= -->
+<div class="drawer" id="wishlistDrawer">
+  <div class="drawer-header">
+    <h3><i class="fas fa-heart"></i> Your Wishlist</h3>
+    <button class="drawer-close" onclick="closeDrawer('wishlist')"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="drawer-body" id="wishlistDrawerBody"></div>
+</div>
+
+<div class="overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer>
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <div class="logo">COZA <span>STORE</span></div>
+      <p>Modern, premium everyday fashion — powered by a live product catalogue and built for a fast, honest shopping experience.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#" onclick="goToShopWithCategory('women\'s clothing'); return false;">Women</a>
+      <a href="#" onclick="goToShopWithCategory('men\'s clothing'); return false;">Men</a>
+      <a href="#" onclick="goToShopWithCategory('jewelery'); return false;">Jewelery</a>
+      <a href="#" onclick="goToShopWithCategory('electronics'); return false;">Electronics</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">Shipping</a>
+      <a href="#" onclick="showPage('contact'); return false;">FAQs</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p style="margin-bottom:14px;">Get 10% off your first order plus new-arrival alerts.</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" id="newsletterInput" placeholder="email@example.com" required />
+        <button type="submit">Join</button>
+      </form>
+      <p class="newsletter-msg" id="newsletterMsg"></p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="payment-icons">
+      <span class="pay-icon">PayPal</span>
+      <span class="pay-icon">VISA</span>
+      <span class="pay-icon">MC</span>
+      <span class="pay-icon">AMEX</span>
+    </div>
+    <p class="copyright">Copyright &copy; 2026 COZA Store. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</div>
+
+<!-- Toast stack -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- Scripts -->
+<script src="js/app.js"></script>
+</body>
+</html>
